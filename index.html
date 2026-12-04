@@ -1,0 +1,1400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Vibe Check — B2 English Vocabulary & Speaking Studio</title>
+  <!-- Google Fonts: Cormorant Garamond / Playfair Display & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: '#FAF8F5',
+            sand: '#F3EFEA',
+            espresso: '#1E1C1A',
+            taupe: '#6E675F',
+            sage: '#7A8B76',
+            sageLight: '#EBF0EA',
+            terracotta: '#D47A6A',
+            terracottaLight: '#F9ECE9',
+            borderWarm: '#EAE5DC',
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', '"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'Inter', 'system-ui', 'sans-serif'],
+          },
+          boxShadow: {
+            editorial: '0 10px 30px -10px rgba(30, 28, 26, 0.06)',
+            cardHover: '0 16px 36px -12px rgba(30, 28, 26, 0.11)',
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      background-color: #FAF8F5;
+      color: #1E1C1A;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Smooth transitions & custom scrollbars */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #FAF8F5;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #D8D1C7;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #7A8B76;
+    }
+
+    /* Card flip / reveal subtle animation */
+    .fade-in-up {
+      animation: fadeInUp 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .editorial-divider {
+      height: 1px;
+      background: linear-gradient(90deg, transparent, #EAE5DC 20%, #EAE5DC 80%, transparent);
+    }
+
+    /* Pill active state */
+    .nav-pill-active {
+      background-color: #1E1C1A;
+      color: #FAF8F5;
+      box-shadow: 0 4px 14px rgba(30, 28, 26, 0.15);
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-terracotta/20 selection:text-espresso">
+
+  <!-- Toast Notification (Replaces alert()) -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 pointer-events-none opacity-0 translate-y-3 transition-all duration-300">
+    <div class="bg-espresso text-cream px-4 py-3 rounded-2xl shadow-lg flex items-center gap-2.5 text-sm font-medium border border-white/10">
+      <span id="toast-icon" class="text-terracotta text-base">✦</span>
+      <span id="toast-msg">Pinned to your Speaking Board</span>
+    </div>
+  </div>
+
+  <!-- Top Editorial Header -->
+  <header class="sticky top-0 z-30 bg-cream/90 backdrop-blur-md border-b border-borderWarm">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-4 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+      <!-- Brand / Issue Title -->
+      <div class="flex items-center justify-between">
+        <div>
+          <div class="flex items-center gap-2 text-[11px] uppercase tracking-[0.2em] text-taupe font-semibold">
+            <span>B2 Speaking & Nuance</span>
+            <span class="text-terracotta">•</span>
+            <span>Issue No. 04</span>
+          </div>
+          <h1 class="font-serif text-2xl sm:text-3xl font-semibold tracking-tight text-espresso leading-tight">
+            First Impressions &amp; Authenticity
+          </h1>
+        </div>
+
+        <!-- Mobile quick progress badge -->
+        <div class="md:hidden flex items-center gap-2 bg-white border border-borderWarm px-3 py-1.5 rounded-full text-xs font-medium">
+          <span class="w-2 h-2 rounded-full bg-sage"></span>
+          <span id="mobile-progress-text">0/8 Mastered</span>
+        </div>
+      </div>
+
+      <!-- Stage Navigation Pills -->
+      <nav aria-label="Lesson Stages" class="flex items-center gap-1.5 sm:gap-2 overflow-x-auto pb-1 md:pb-0">
+        <button onclick="switchStage(1)" id="tab-1" class="nav-pill-active whitespace-nowrap px-3.5 py-2 rounded-full text-xs sm:text-sm font-medium transition-all flex items-center gap-1.5">
+          <span class="opacity-70 text-xs">01</span> The Vibe Check
+        </button>
+        <button onclick="switchStage(2)" id="tab-2" class="bg-white hover:bg-sand text-espresso border border-borderWarm whitespace-nowrap px-3.5 py-2 rounded-full text-xs sm:text-sm font-medium transition-all flex items-center gap-1.5">
+          <span class="opacity-60 text-xs">02</span> Context &amp; Nuance
+        </button>
+        <button onclick="switchStage(3)" id="tab-3" class="bg-white hover:bg-sand text-espresso border border-borderWarm whitespace-nowrap px-3.5 py-2 rounded-full text-xs sm:text-sm font-medium transition-all flex items-center gap-1.5">
+          <span class="opacity-60 text-xs">03</span> Sound Native
+          <span id="pinned-badge" class="hidden ml-0.5 bg-terracotta text-white text-[10px] px-1.5 py-0.5 rounded-full font-bold">0</span>
+        </button>
+        <button onclick="switchStage(4)" id="tab-4" class="bg-white hover:bg-sand text-espresso border border-borderWarm whitespace-nowrap px-3.5 py-2 rounded-full text-xs sm:text-sm font-medium transition-all flex items-center gap-1.5">
+          <span class="opacity-60 text-xs">04</span> Let's Talk
+        </button>
+      </nav>
+    </div>
+
+    <!-- Subtle Mastery Progress Bar -->
+    <div class="w-full h-1 bg-sand">
+      <div id="global-progress-bar" class="h-full bg-gradient-to-r from-sage to-terracotta transition-all duration-500" style="width: 12%"></div>
+    </div>
+  </header>
+
+  <!-- Main Content Area -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-8 sm:py-10">
+
+    <!-- ========================================================= -->
+    <!-- STAGE 1: THE VIBE CHECK (Discovery & Nuance Flashcards)   -->
+    <!-- ========================================================= -->
+    <section id="stage-1" class="fade-in-up space-y-8">
+      <!-- Stage Intro Banner -->
+      <div class="bg-white rounded-3xl p-6 sm:p-8 border border-borderWarm shadow-editorial flex flex-col md:flex-row md:items-center justify-between gap-6">
+        <div class="max-w-2xl space-y-2">
+          <span class="inline-block text-xs font-semibold uppercase tracking-widest text-terracotta">Stage 01 • Discovery &amp; Nuance</span>
+          <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-espresso">The Vibe Check</h2>
+          <p class="text-taupe text-sm sm:text-base leading-relaxed">
+            Explore 8 high-impact expressions native speakers use to talk about personal style, social intuition, credibility, and reading between the lines. Click any card to unpack its nuance, grammar, and modern usage.
+          </p>
+        </div>
+
+        <div class="flex flex-col sm:flex-row md:flex-col items-start sm:items-center md:items-end gap-3 shrink-0">
+          <div class="bg-sand/80 px-4 py-2.5 rounded-2xl border border-borderWarm text-right">
+            <div class="text-xs text-taupe">Vocabulary Confidence</div>
+            <div class="text-lg font-semibold text-espresso"><span id="mastered-count">0</span> / 8 expressions ready</div>
+          </div>
+          <div class="flex gap-2">
+            <button onclick="expandAllCards(true)" class="text-xs font-medium px-3 py-1.5 rounded-full bg-sand hover:bg-borderWarm/70 text-espresso transition">
+              Reveal All
+            </button>
+            <button onclick="expandAllCards(false)" class="text-xs font-medium px-3 py-1.5 rounded-full bg-sand hover:bg-borderWarm/70 text-espresso transition">
+              Reset View
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 8 Flashcards Grid -->
+      <div id="flashcards-grid" class="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
+        <!-- Rendered dynamically by JS -->
+      </div>
+
+      <!-- Bottom Stage CTA -->
+      <div class="flex justify-end pt-2">
+        <button onclick="switchStage(2)" class="group bg-espresso hover:bg-espresso/90 text-cream px-6 py-3.5 rounded-full text-sm font-medium transition-all flex items-center gap-2 shadow-editorial">
+          <span>Continue to Context &amp; Nuance</span>
+          <span class="group-hover:translate-x-1 transition-transform">→</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- STAGE 2: CONTEXT & NUANCE (Scenario Challenge)            -->
+    <!-- ========================================================= -->
+    <section id="stage-2" class="hidden fade-in-up space-y-8">
+      <div class="bg-white rounded-3xl p-6 sm:p-8 border border-borderWarm shadow-editorial flex flex-col md:flex-row md:items-center justify-between gap-6">
+        <div class="max-w-2xl space-y-2">
+          <span class="inline-block text-xs font-semibold uppercase tracking-widest text-sage">Stage 02 • Precision &amp; Grammar</span>
+          <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-espresso">Context &amp; Nuance</h2>
+          <p class="text-taupe text-sm sm:text-base leading-relaxed">
+            Real conversations require choosing the right expression <em>and</em> the right grammar. Read each modern scenario and select the option that sounds completely natural.
+          </p>
+        </div>
+        <div class="bg-sageLight/70 border border-sage/20 px-5 py-3 rounded-2xl shrink-0">
+          <div class="text-xs uppercase tracking-wider text-sage font-semibold">Score</div>
+          <div class="font-serif text-2xl font-bold text-espresso"><span id="quiz-score">0</span> / 8</div>
+        </div>
+      </div>
+
+      <!-- Scenarios Container -->
+      <div id="scenarios-container" class="space-y-5">
+        <!-- Rendered dynamically by JS -->
+      </div>
+
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-4 pt-2">
+        <button onclick="resetQuiz()" class="text-xs font-medium text-taupe hover:text-espresso underline underline-offset-4">
+          Reset all answers
+        </button>
+        <button onclick="switchStage(3)" class="group bg-espresso hover:bg-espresso/90 text-cream px-6 py-3.5 rounded-full text-sm font-medium transition-all flex items-center gap-2 shadow-editorial">
+          <span>Next: Sound Like a Native</span>
+          <span class="group-hover:translate-x-1 transition-transform">→</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- STAGE 3: SOUND LIKE A NATIVE (Functional Language)        -->
+    <!-- ========================================================= -->
+    <section id="stage-3" class="hidden fade-in-up space-y-8">
+      <div class="bg-white rounded-3xl p-6 sm:p-8 border border-borderWarm shadow-editorial flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+        <div class="max-w-2xl space-y-2">
+          <span class="inline-block text-xs font-semibold uppercase tracking-widest text-terracotta">Stage 03 • Conversational Flow</span>
+          <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-espresso">Sound Like a Native</h2>
+          <p class="text-taupe text-sm sm:text-base leading-relaxed">
+            Great B2 speakers don't just drop idioms—they frame their opinions smoothly. Explore these natural phrases and <strong class="text-espresso font-semibold">pin 3 or 4 favorites</strong> to your Speaking Board for Stage 04.
+          </p>
+        </div>
+
+        <!-- Mini Pinned Counter -->
+        <div class="bg-terracottaLight/70 border border-terracotta/25 px-5 py-3.5 rounded-2xl flex items-center gap-4 shrink-0">
+          <div>
+            <div class="text-xs font-semibold uppercase tracking-wider text-terracotta">Speaking Board</div>
+            <div class="text-sm font-medium text-espresso"><span id="pinned-count-display">0</span> phrases pinned</div>
+          </div>
+          <button onclick="switchStage(4)" class="bg-terracotta hover:bg-terracotta/90 text-white text-xs font-semibold px-3.5 py-2 rounded-full transition">
+            Go to Practice →
+          </button>
+        </div>
+      </div>
+
+      <!-- 4 Functional Categories Grid -->
+      <div id="functional-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- Rendered dynamically by JS -->
+      </div>
+
+      <!-- Quick Mini-Mixer / Collocation Builder -->
+      <div class="bg-sand/90 border border-borderWarm rounded-3xl p-6 sm:p-8 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <span class="text-xs font-semibold uppercase tracking-wider text-sage">Formula Spotlight</span>
+            <h3 class="font-serif text-2xl font-semibold text-espresso">How Natives Combine Them</h3>
+          </div>
+          <button onclick="cycleComboExample()" class="self-start sm:self-auto bg-white hover:bg-cream border border-borderWarm text-xs font-semibold px-4 py-2 rounded-full text-espresso transition shadow-sm">
+            ↻ Show Another Natural Combo
+          </button>
+        </div>
+        <div id="combo-showcase" class="bg-white rounded-2xl p-5 border border-borderWarm">
+          <!-- Rendered dynamically -->
+        </div>
+      </div>
+
+      <div class="flex justify-end pt-2">
+        <button onclick="switchStage(4)" class="group bg-espresso hover:bg-espresso/90 text-cream px-6 py-3.5 rounded-full text-sm font-medium transition-all flex items-center gap-2 shadow-editorial">
+          <span>Enter the Speaking Studio</span>
+          <span class="group-hover:translate-x-1 transition-transform">→</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- STAGE 4: LET'S TALK (Interactive Speaking Studio)         -->
+    <!-- ========================================================= -->
+    <section id="stage-4" class="hidden fade-in-up space-y-8">
+      <!-- Top Live Speaking Tracker Bar -->
+      <div class="bg-white rounded-3xl p-6 border border-borderWarm shadow-editorial space-y-5">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div>
+            <span class="text-xs font-semibold uppercase tracking-widest text-terracotta">Stage 04 • Live Speaking Studio</span>
+            <h2 class="font-serif text-3xl font-semibold text-espresso">Your Speaking Toolkit</h2>
+            <p class="text-xs sm:text-sm text-taupe mt-0.5">Tap idioms and pinned phrases as you use them out loud in conversation!</p>
+          </div>
+          <button onclick="resetSpeakingTracker()" class="self-start md:self-auto text-xs font-medium px-3.5 py-1.5 rounded-full bg-sand hover:bg-borderWarm/70 text-taupe hover:text-espresso transition">
+            Reset Session Checkmarks
+          </button>
+        </div>
+
+        <!-- Interactive 8-Idiom Live Checklist -->
+        <div class="space-y-2">
+          <div class="text-[11px] font-semibold uppercase tracking-wider text-taupe">Target Vocabulary (Click when used):</div>
+          <div id="speaking-idioms-bar" class="flex flex-wrap gap-2">
+            <!-- Rendered dynamically -->
+          </div>
+        </div>
+
+        <!-- Pinned Functional Phrases Bar -->
+        <div class="pt-3 border-t border-borderWarm space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="text-[11px] font-semibold uppercase tracking-wider text-terracotta">Your Pinned Functional Phrases:</span>
+            <button onclick="switchStage(3)" class="text-xs text-taupe hover:text-espresso underline underline-offset-2">+ Edit pins</button>
+          </div>
+          <div id="speaking-pinned-bar" class="flex flex-wrap gap-2">
+            <!-- Rendered dynamically -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Two-Column Interactive Speaking Modes -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+        <!-- Left Column (7 cols): Deep Dives & Hot Takes Discussion Deck -->
+        <div class="lg:col-span-7 bg-white rounded-3xl p-6 sm:p-8 border border-borderWarm shadow-editorial space-y-6">
+          <div class="flex items-center justify-between border-b border-borderWarm pb-4">
+            <div>
+              <span class="text-xs font-semibold uppercase tracking-wider text-sage">Part A • Conversation Deck</span>
+              <h3 class="font-serif text-2xl sm:text-3xl font-semibold text-espresso">Deep Dives &amp; Hot Takes</h3>
+            </div>
+            <div class="text-xs font-semibold bg-sand px-3 py-1.5 rounded-full text-espresso">
+              Card <span id="prompt-index">1</span> / 8
+            </div>
+          </div>
+
+          <!-- Active Discussion Prompt Card -->
+          <div id="discussion-card" class="space-y-5 min-h-[250px] flex flex-col justify-between">
+            <!-- Rendered dynamically -->
+          </div>
+
+          <!-- Deck Navigation Controls -->
+          <div class="flex items-center justify-between pt-4 border-t border-borderWarm">
+            <button onclick="prevPrompt()" class="px-4 py-2.5 rounded-full border border-borderWarm hover:bg-sand text-sm font-medium text-espresso transition">
+              ← Previous
+            </button>
+            <button onclick="randomPrompt()" class="px-4 py-2.5 rounded-full bg-sand hover:bg-borderWarm/70 text-xs font-semibold uppercase tracking-wider text-espresso transition">
+              ✦ Shuffle Topic
+            </button>
+            <button onclick="nextPrompt()" class="px-5 py-2.5 rounded-full bg-espresso hover:bg-espresso/90 text-sm font-medium text-cream transition">
+              Next Topic →
+            </button>
+          </div>
+        </div>
+
+        <!-- Right Column (5 cols): Real-Life Dilemmas & Speaking Timer -->
+        <div class="lg:col-span-5 bg-sand/70 rounded-3xl p-6 sm:p-7 border border-borderWarm space-y-6">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <span class="text-xs font-semibold uppercase tracking-wider text-terracotta">Part B • Mini Roleplay &amp; Monologue</span>
+              <h3 class="font-serif text-2xl font-semibold text-espresso">What's Your Move?</h3>
+            </div>
+            <button onclick="nextDilemma()" class="bg-white hover:bg-cream border border-borderWarm px-3 py-1.5 rounded-full text-xs font-semibold text-espresso shadow-sm transition shrink-0">
+              ↻ New Dilemma
+            </button>
+          </div>
+
+          <!-- Active Dilemma Card -->
+          <div id="dilemma-card" class="bg-white rounded-2xl p-5 border border-borderWarm shadow-sm space-y-4">
+            <!-- Rendered dynamically -->
+          </div>
+
+          <!-- Built-In Speaking Fluency Timer -->
+          <div class="bg-white rounded-2xl p-5 border border-borderWarm space-y-3">
+            <div class="flex items-center justify-between">
+              <div>
+                <div class="text-xs font-semibold uppercase tracking-wider text-taupe">Fluency Challenge Timer</div>
+                <div class="text-xs text-taupe/80">Aim to speak smoothly without stopping</div>
+              </div>
+              <div id="timer-display" class="font-serif text-3xl font-bold text-espresso tabular-nums">01:30</div>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2 pt-1">
+              <button onclick="setTimer(60)" class="text-xs font-medium px-3 py-1.5 rounded-full bg-sand hover:bg-borderWarm text-espresso transition">60s</button>
+              <button onclick="setTimer(90)" class="text-xs font-medium px-3 py-1.5 rounded-full bg-sand hover:bg-borderWarm text-espresso transition">90s</button>
+              <div class="flex-1"></div>
+              <button id="timer-toggle-btn" onclick="toggleTimer()" class="bg-sage hover:bg-sage/90 text-white text-xs font-semibold px-4 py-2 rounded-full transition">
+                Start Timer
+              </button>
+              <button onclick="resetTimer()" class="text-xs font-medium px-3 py-2 rounded-full border border-borderWarm hover:bg-sand text-taupe transition">
+                Reset
+              </button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Subtle Footer -->
+  <footer class="border-t border-borderWarm bg-white/60 py-6 mt-12">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-taupe">
+      <span>Curated B2 English Speaking &amp; Vocabulary Studio</span>
+      <span>Tip: Click any functional phrase in Stage 03 to copy &amp; pin it for live conversation.</span>
+    </div>
+  </footer>
+
+  <!-- ========================================================= -->
+  <!-- APPLICATION DATA & INTERACTIVE LOGIC                      -->
+  <!-- ========================================================= -->
+  <script>
+    // 1. CORE VOCABULARY DATA (8 Target Expressions)
+    const VOCABULARY = [
+      {
+        id: 'give-off',
+        phrase: 'give off the impression',
+        stress: 'give OFF the imPRESsion',
+        category: 'First Impressions',
+        definition: 'To unintentionally or subtly make people think a certain way about you through your vibe, body language, or behavior.',
+        nuance: 'Often followed by "of + noun/gerund" or "that + clause". Unlike "make an impression" (which is usually positive and intentional), "give off the impression" is all about the subconscious energy or signal someone projects.',
+        example: 'She’s actually super warm once you get to know her, though her quiet confidence sometimes gives off the impression that she’s intimidating.',
+        collocations: ['give off the impression that...', 'give off the wrong impression', 'give off a relaxed vibe']
+      },
+      {
+        id: 'walk-the-walk',
+        phrase: 'walk the walk',
+        stress: 'WALK the WALK',
+        category: 'Authenticity & Action',
+        definition: 'To back up your words, values, or promises with real, consistent action rather than just empty talk.',
+        nuance: 'Almost always contrasted with "talk the talk". Very common in workplace leadership, wellness, sustainability, and personal integrity contexts.',
+        example: 'A lot of founders preach work-life balance on LinkedIn, but our director genuinely walks the walk—she never emails after 6 p.m.',
+        collocations: ['talk the talk and walk the walk', 'actually walk the walk', 'prove you can walk the walk']
+      },
+      {
+        id: 'pull-off',
+        phrase: 'pull off a look',
+        stress: 'pull OFF a LOOK',
+        category: 'Style & Confidence',
+        definition: 'To wear a bold, unusual, or tricky outfit, hairstyle, or aesthetic and make it look effortless and stylish.',
+        nuance: '"Pull off" is separable (e.g., "pull that look off" or "pull off an oversized blazer"). It implies that not everyone could succeed with it—attitude is half the secret.',
+        example: 'I love monochromatic tailoring, and honestly, only someone with her posture could pull off a look like that.',
+        collocations: ['pull off an outfit / a trend', 'effortlessly pull off', 'not everyone can pull that off']
+      },
+      {
+        id: 'put-on-an-act',
+        phrase: 'put on an act',
+        stress: 'put ON an ACT',
+        category: 'Social Authenticity',
+        definition: 'To behave in a fake, exaggerated, or insincere way in order to impress people or hide how you really feel.',
+        nuance: 'Notice the indefinite article "an" (put on AN act). Often used in continuous tenses ("She’s just putting on an act") when someone’s charm feels performative.',
+        example: 'You can tell within five minutes that he’s completely genuine—he doesn’t feel the need to put on an act on a first date.',
+        collocations: ['stop putting on an act', 'just putting on an act', 'see right through the act']
+      },
+      {
+        id: 'in-on-the-joke',
+        phrase: 'be in on the joke',
+        stress: 'be IN on the JOKE',
+        category: 'Social Subtext',
+        definition: 'To understand a shared, subtle, or ironic piece of humor that outsiders or newcomers might miss.',
+        nuance: 'Uses the double preposition "in on" (similar to "in on a secret"). Being "in on the joke" creates instant social belonging; being left out feels awkward.',
+        example: 'Everyone at the dinner table burst out laughing at her deadpan comment, and I smiled politely even though I wasn’t quite in on the joke yet.',
+        collocations: ['feel in on the joke', 'let someone in on the joke', 'not be in on the joke']
+      },
+      {
+        id: 'jump-to-conclusions',
+        phrase: 'jump to conclusions',
+        stress: 'JUMP to conCLUsions',
+        category: 'Judgment & Intuition',
+        definition: 'To make a fast judgment or assumption about a situation or person before knowing all the facts.',
+        nuance: 'Always plural "conclusions" (never "jump to a conclusion" in general idioms, though "a hasty conclusion" exists). Frequently used with "don’t" or "without".',
+        example: 'Before we jump to conclusions about why she left the meeting early, let’s check if she had a family emergency.',
+        collocations: ['don’t jump to conclusions', 'jump to conclusions about someone', 'way too quick to jump to conclusions']
+      },
+      {
+        id: 'talk-the-talk',
+        phrase: 'talk the talk',
+        stress: 'TALK the TALK',
+        category: 'Persuasion vs. Substance',
+        definition: 'To speak fluently, persuasively, and confidently using the right buzzwords—sometimes without having the real experience behind it.',
+        nuance: 'Can be neutral (knowing the industry language) or slightly skeptical ("He talks the talk, sure, but can he deliver?").',
+        example: 'During the interview, the candidate definitely knew how to talk the talk, using every modern marketing term effortlessly.',
+        collocations: ['know how to talk the talk', 'talk the talk, but...', 'all talk']
+      },
+      {
+        id: 'best-foot-forward',
+        phrase: 'put your best foot forward',
+        stress: 'put your BEST FOOT FORward',
+        category: 'Preparation & Effort',
+        definition: 'To make the best possible impression by presenting your strongest qualities, energy, and preparation from the very start.',
+        nuance: 'Positive, proactive, and encouraging. Used before job interviews, big presentations, meeting a partner’s friends, or starting a new chapter.',
+        example: 'You only get one chance at a first pitch, so let’s polish the deck tonight and really put our best foot forward tomorrow.',
+        collocations: ['always put your best foot forward', 'chance to put your best foot forward', 'really put my best foot forward']
+      }
+    ];
+
+    // 2. STAGE 2 SCENARIO QUESTIONS
+    const SCENARIOS = [
+      {
+        id: 1,
+        context: 'Workplace Leadership',
+        prompt: 'Our new VP speaks brilliantly in town halls about sustainability, but until she actually cuts our supply-chain waste, I’m not convinced she can ________.',
+        options: [
+          { text: 'walk the walk', correct: true },
+          { text: 'pull off a look', correct: false },
+          { text: 'be in on the joke', correct: false }
+        ],
+        explanation: 'Spot on! "Walk the walk" contrasts real, consistent action against impressive speeches ("talking the talk").'
+      },
+      {
+        id: 2,
+        context: 'Personal Style & Events',
+        prompt: 'When Maya arrived at the gallery opening in a velvet emerald suit and vintage sneakers, everyone agreed she was the only person who could effortlessly ________.',
+        options: [
+          { text: 'put on an act', correct: false },
+          { text: 'pull off a look', correct: true },
+          { text: 'jump to conclusions', correct: false }
+        ],
+        explanation: 'Yes! "Pull off a look" means wearing a daring or unconventional outfit with enough confidence to make it look amazing.'
+      },
+      {
+        id: 3,
+        context: 'Modern Dating & Communication',
+        prompt: 'He hasn’t replied to your text for four hours, and now you’re already imagining he’s lost interest. Take a breath—don’t ________!',
+        options: [
+          { text: 'put your best foot forward', correct: false },
+          { text: 'talk the talk', correct: false },
+          { text: 'jump to conclusions', correct: true }
+        ],
+        explanation: 'Exactly! "Jump to conclusions" (always plural!) means assuming the worst before having the full picture.'
+      },
+      {
+        id: 4,
+        context: 'First Impressions & Body Language',
+        prompt: 'Because Sofia rarely smiles during serious brainstorming sessions, she sometimes ________ that she’s annoyed, even when she loves the ideas.',
+        options: [
+          { text: 'gives off the impression', correct: true },
+          { text: 'puts on an act', correct: false },
+          { text: 'walks the walk', correct: false }
+        ],
+        explanation: 'Great catch! Notice the third-person singular "gives off the impression"—it describes an unintentional signal she projects.'
+      },
+      {
+        id: 5,
+        context: 'Group Dynamics & Humor',
+        prompt: 'The whole creative team started giggling whenever someone mentioned "the Tuesday croissant incident," and as the new hire, I wished someone would let me ________.',
+        options: [
+          { text: 'put my best foot forward', correct: false },
+          { text: 'in on the joke', correct: true },
+          { text: 'talk the talk', correct: false }
+        ],
+        explanation: 'Nailed it! "Let someone in on the joke" means explaining an inside reference so they feel included.'
+      },
+      {
+        id: 6,
+        context: 'Social Media & Authenticity',
+        prompt: 'What I love about her podcast is how unscripted and honest she is—you never feel like she’s ________ for the microphone.',
+        options: [
+          { text: 'putting on an act', correct: true },
+          { text: 'giving off the impression', correct: false },
+          { text: 'jumping to conclusions', correct: false }
+        ],
+        explanation: 'Yes! "Putting on an act" captures that fake, performative behavior people use when they aren’t being themselves.'
+      },
+      {
+        id: 7,
+        context: 'Career & Interviews',
+        prompt: 'I spent the weekend researching the brand’s upcoming campaign so I could walk into Monday’s interview and really ________.',
+        options: [
+          { text: 'be in on the joke', correct: false },
+          { text: 'put my best foot forward', correct: true },
+          { text: 'put on an act', correct: false }
+        ],
+        explanation: 'Perfect! "Put my best foot forward" means showing your strongest, best-prepared self from the very beginning.'
+      },
+      {
+        id: 8,
+        context: 'Startup Culture',
+        prompt: 'Every consultant in that pitch meeting knew how to ________ with words like "synergy" and "disruption," yet none of them had a practical budget.',
+        options: [
+          { text: 'talk the talk', correct: true },
+          { text: 'pull off a look', correct: false },
+          { text: 'walk the walk', correct: false }
+        ],
+        explanation: 'Spot on! "Talk the talk" describes sounding fluent and persuasive using insider language, even without substance.'
+      }
+    ];
+
+    // 3. STAGE 3 FUNCTIONAL LANGUAGE TOOLKIT
+    const FUNCTIONAL_GROUPS = [
+      {
+        title: 'Softening Assumptions & Checking Vibes',
+        subtitle: 'Sound thoughtful and diplomatic rather than judgmental',
+        accent: 'sage',
+        phrases: [
+          {
+            text: 'At first glance, I got the vibe that...',
+            note: 'Great for describing initial impressions without sounding rigid.'
+          },
+          {
+            text: 'I don’t mean to jump to conclusions, but...',
+            note: 'A polite hedge before sharing an intuition or concern.'
+          },
+          {
+            text: 'Correct me if I’m wrong, though it comes across as...',
+            note: 'Sophisticated B2/C1 phrasing for discussing how behavior looks.'
+          },
+          {
+            text: 'Looking back, I totally misread the situation.',
+            note: 'Natural way to admit a wrong first impression.'
+          }
+        ]
+      },
+      {
+        title: 'Complimenting Style & Authenticity',
+        subtitle: 'Give warm, specific compliments that sound effortlessly native',
+        accent: 'terracotta',
+        phrases: [
+          {
+            text: 'Not everyone could pull that off, honestly.',
+            note: 'High-value compliment on fashion, hair, or bold choices.'
+          },
+          {
+            text: 'What I really admire is that she walks the walk.',
+            note: 'Expresses deep respect for integrity and follow-through.'
+          },
+          {
+            text: 'You can tell immediately they’re not putting on an act.',
+            note: 'Praises someone’s grounded, genuine personality.'
+          },
+          {
+            text: 'She has this effortless presence about her.',
+            note: 'Chic, magazine-style way to describe natural charisma.'
+          }
+        ]
+      },
+      {
+        title: 'Reading the Room & Social Subtext',
+        subtitle: 'Navigate group dynamics, humor, and unspoken signals',
+        accent: 'sage',
+        phrases: [
+          {
+            text: 'I felt slightly out of the loop at first.',
+            note: 'Natural partner to "not being in on the joke".'
+          },
+          {
+            text: 'There was definitely an unspoken understanding.',
+            note: 'Describes subtle chemistry or shared awareness in a room.'
+          },
+          {
+            text: 'I couldn’t tell if they were being serious or ironic.',
+            note: 'Useful when talking about dry humor or deadpan delivery.'
+          },
+          {
+            text: 'Once you pick up on the subtle cues, it makes sense.',
+            note: 'Describes developing social intuition.'
+          }
+        ]
+      },
+      {
+        title: 'Raising the Stakes & Evaluating Substance',
+        subtitle: 'Compare hype vs. reality in work, dating, and life',
+        accent: 'terracotta',
+        phrases: [
+          {
+            text: 'It’s one thing to talk the talk; it’s another to deliver.',
+            note: 'Classic native contrast structure ("It’s one thing to X; it’s another to Y").'
+          },
+          {
+            text: 'When it really counts, you want to put your best foot forward.',
+            note: 'Motivational framing for high-stakes moments.'
+          },
+          {
+            text: 'Actions speak way louder than a polished bio.',
+            note: 'Modern, witty take on authenticity.'
+          },
+          {
+            text: 'First impressions aren’t everything, yet they set the tone.',
+            note: 'Balanced thesis statement for speaking discussions.'
+          }
+        ]
+      }
+    ];
+
+    const COMBO_EXAMPLES = [
+      {
+        situation: 'Discussing a Job Candidate or Colleague',
+        quote: '“At first glance, I got the vibe that he was just <span class="text-terracotta font-semibold">talking the talk</span>, so I tried not to <span class="text-sage font-semibold">jump to conclusions</span>—and honestly, he’s proven he can <span class="text-terracotta font-semibold">walk the walk</span>.”'
+      },
+      {
+        situation: 'Talking About Personal Style & Confidence',
+        quote: '“Not everyone could <span class="text-terracotta font-semibold">pull off a look</span> that bold, but because she isn’t <span class="text-sage font-semibold">putting on an act</span>, it comes across as completely effortless.”'
+      },
+      {
+        situation: 'Joining a New Social Circle or Dinner Party',
+        quote: '“I wanted to <span class="text-terracotta font-semibold">put my best foot forward</span>, even though I felt slightly out of the loop until someone finally let me <span class="text-sage font-semibold">in on the joke</span>.”'
+      }
+    ];
+
+    // 4. STAGE 4 SPEAKING PROMPTS & DILEMMAS
+    const DISCUSSION_PROMPTS = [
+      {
+        tag: 'Style & Self-Expression',
+        question: 'Is there a fashion trend, hairstyle, or aesthetic you admire on other people—and what makes someone able to pull off a look like that?',
+        spark: 'Think about confidence vs. comfort. Have you ever bought something bold and realized you felt like you were "putting on an act" wearing it?',
+        suggested: ['pull off a look', 'give off the impression', 'put on an act']
+      },
+      {
+        tag: 'Modern Work & Leadership',
+        question: 'In today’s LinkedIn and social media culture, has it become too easy to "talk the talk" without actually "walking the walk"?',
+        spark: 'Consider wellness brands, company culture statements, or managers you’ve worked with. How can you tell quickly who is genuine?',
+        suggested: ['talk the talk', 'walk the walk', 'put on an act']
+      },
+      {
+        tag: 'First Impressions & Intuition',
+        question: 'What impression do you think you give off when people meet you for the very first time—and how accurate is it?',
+        spark: 'Sometimes shyness or focus gives off the impression of being aloof or serious. Has anyone ever told you what they first thought of you?',
+        suggested: ['give off the impression', 'jump to conclusions', 'At first glance...']
+      },
+      {
+        tag: 'Belonging & Inside Humor',
+        question: 'Think about a time you joined a new workplace, friend group, or country. How long did it take before you felt truly "in on the joke"?',
+        spark: 'Cultural humor, sarcasm, and shared memories play a huge role in feeling at home. How do you make newcomers feel included?',
+        suggested: ['in on the joke', 'out of the loop', 'put your best foot forward']
+      },
+      {
+        tag: 'High-Stakes Moments',
+        question: 'When you want to put your best foot forward—for an interview, a first date, or an important dinner—what is your personal preparation ritual?',
+        spark: 'Does putting your best foot forward mean curating every detail, or focusing on being relaxed and authentic?',
+        suggested: ['put your best foot forward', 'put on an act', 'When it really counts...']
+      },
+      {
+        tag: 'Digital Communication',
+        question: 'Why do text messages and emails make us jump to conclusions so much faster than face-to-face conversations?',
+        spark: 'Think about punctuation, short replies ("Sure."), or delayed responses. Can you share a funny or relatable misread moment?',
+        suggested: ['jump to conclusions', 'give off the impression', 'Correct me if I’m wrong...']
+      },
+      {
+        tag: 'Authenticity vs. Social Politeness',
+        question: 'Where is the line between "putting your best foot forward" and "putting on an act"?',
+        spark: 'In professional or social settings, we all adapt our energy slightly. When does adapting cross the line into feeling fake?',
+        suggested: ['put your best foot forward', 'put on an act', 'walk the walk']
+      },
+      {
+        tag: 'Second Chances',
+        question: 'Have you ever jumped to conclusions about someone and later become great friends with them?',
+        spark: 'What made you change your mind? What did that experience teach you about reading people?',
+        suggested: ['jump to conclusions', 'give off the impression', 'Looking back...']
+      }
+    ];
+
+    const DILEMMAS = [
+      {
+        badge: 'Scenario 01 • Career & Credibility',
+        title: 'The Over-Promising Colleague',
+        story: 'You’re co-leading a major client pitch with a teammate who loves buzzwords and charms everyone in meetings, yet hasn’t delivered a single slide two days before the deadline. How do you address this diplomatically while ensuring your team puts its best foot forward?',
+        mission: 'Use "talk the talk", "walk the walk", and 1 pinned functional phrase.'
+      },
+      {
+        badge: 'Scenario 02 • Style & Confidence',
+        title: 'The Bold Dress Code Dilemma',
+        story: 'You’re invited to a creative evening event in the city. You have a daring, statement outfit in your closet that you love, though you’re wondering if it’s "too much" or if you might give off the wrong impression. How do you decide what to wear?',
+        mission: 'Use "pull off a look", "give off the impression", and 1 pinned phrase.'
+      },
+      {
+        badge: 'Scenario 03 • Social Subtext',
+        title: 'The Quiet Dinner Party',
+        story: 'You’re at a dinner where everyone else has known each other for years. Halfway through the evening, they start referencing an old trip and laughing hysterically, leaving you on the sidelines. How do you handle the moment with grace and humor?',
+        mission: 'Use "in on the joke", "put on an act", and 1 pinned phrase.'
+      },
+      {
+        badge: 'Scenario 04 • Modern Dating / Friendship',
+        title: 'The Mixed-Signal Message',
+        story: 'A close friend shows you a short, ambiguous text from someone she just started dating and is ready to cancel their weekend plans. Talk her down, share your perspective, and advise her on her next move.',
+        mission: 'Use "jump to conclusions", "put your best foot forward", and 1 pinned phrase.'
+      }
+    ];
+
+    // =========================================================
+    // STATE MANAGEMENT
+    // =========================================================
+    const state = {
+      currentStage: 1,
+      expandedCards: new Set(),
+      masteredIds: new Set(),
+      quizAnswers: {}, // { scenarioId: optionIndex }
+      pinnedPhrases: new Set([
+        'At first glance, I got the vibe that...',
+        'It’s one thing to talk the talk; it’s another to deliver.'
+      ]),
+      spokenIdioms: new Set(),
+      spokenPins: new Set(),
+      comboIndex: 0,
+      promptIndex: 0,
+      showSpark: false,
+      dilemmaIndex: 0,
+      timerSeconds: 90,
+      timerDefault: 90,
+      timerRunning: false,
+      timerInterval: null
+    };
+
+    // =========================================================
+    // TOAST UTILITY
+    // =========================================================
+    let toastTimeout = null;
+    function showToast(message, icon = '✦') {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-msg').textContent = message;
+      document.getElementById('toast-icon').textContent = icon;
+      toast.classList.remove('opacity-0', 'translate-y-3');
+      toast.classList.add('opacity-100', 'translate-y-0');
+
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.remove('opacity-100', 'translate-y-0');
+        toast.classList.add('opacity-0', 'translate-y-3');
+      }, 2400);
+    }
+
+    // Clipboard fallback helper
+    function copyTextFallback(text) {
+      try {
+        const tempInput = document.createElement('textarea');
+        tempInput.value = text;
+        tempInput.style.position = 'fixed';
+        tempInput.style.opacity = '0';
+        document.body.appendChild(tempInput);
+        tempInput.select();
+        document.execCommand('copy');
+        document.body.removeChild(tempInput);
+      } catch (e) {
+        // Silent fail if blocked
+      }
+    }
+
+    // =========================================================
+    // NAVIGATION & PROGRESS
+    // =========================================================
+    function switchStage(stageNum) {
+      state.currentStage = stageNum;
+
+      for (let i = 1; i <= 4; i++) {
+        const section = document.getElementById(`stage-${i}`);
+        const tab = document.getElementById(`tab-${i}`);
+        if (i === stageNum) {
+          section.classList.remove('hidden');
+          tab.className = 'nav-pill-active whitespace-nowrap px-3.5 py-2 rounded-full text-xs sm:text-sm font-medium transition-all flex items-center gap-1.5';
+        } else {
+          section.classList.add('hidden');
+          tab.className = 'bg-white hover:bg-sand text-espresso border border-borderWarm whitespace-nowrap px-3.5 py-2 rounded-full text-xs sm:text-sm font-medium transition-all flex items-center gap-1.5';
+        }
+      }
+
+      if (stageNum === 4) {
+        renderSpeakingBoard();
+      }
+
+      updateProgress();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function updateProgress() {
+      const mastered = state.masteredIds.size;
+      const quizCorrect = Object.entries(state.quizAnswers).filter(([id, idx]) => {
+        const sc = SCENARIOS.find(s => s.id === Number(id));
+        return sc && sc.options[idx]?.correct;
+      }).length;
+
+      document.getElementById('mastered-count').textContent = mastered;
+      document.getElementById('mobile-progress-text').textContent = `${mastered}/8 Mastered`;
+      document.getElementById('quiz-score').textContent = quizCorrect;
+
+      // Update pinned badge
+      const pinCount = state.pinnedPhrases.size;
+      const badge = document.getElementById('pinned-badge');
+      const pinDisplay = document.getElementById('pinned-count-display');
+      if (pinDisplay) pinDisplay.textContent = pinCount;
+      if (pinCount > 0) {
+        badge.textContent = pinCount;
+        badge.classList.remove('hidden');
+      } else {
+        badge.classList.add('hidden');
+      }
+
+      // Global progress bar calculation
+      const totalPoints = mastered + quizCorrect + Math.min(state.spokenIdioms.size, 8);
+      const pct = Math.max(12, Math.min(100, Math.round((totalPoints / 24) * 100)));
+      document.getElementById('global-progress-bar').style.width = `${pct}%`;
+    }
+
+    // =========================================================
+    // STAGE 1: FLASHCARDS RENDERING
+    // =========================================================
+    function renderFlashcards() {
+      const grid = document.getElementById('flashcards-grid');
+      grid.innerHTML = VOCABULARY.map((item, idx) => {
+        const isExpanded = state.expandedCards.has(item.id);
+        const isMastered = state.masteredIds.has(item.id);
+
+        return `
+          <article class="bg-white rounded-3xl border ${isMastered ? 'border-sage/60 ring-1 ring-sage/20' : 'border-borderWarm'} shadow-editorial hover:shadow-cardHover transition-all duration-300 overflow-hidden flex flex-col justify-between">
+            <div class="p-6 sm:p-7 space-y-4">
+              <!-- Top meta row -->
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-[11px] font-semibold uppercase tracking-widest px-2.5 py-1 rounded-full bg-sand text-taupe">
+                  0${idx + 1} • ${item.category}
+                </span>
+                <button
+                  onclick="toggleMastered('${item.id}', event)"
+                  class="text-xs font-semibold px-3 py-1 rounded-full transition flex items-center gap-1.5 ${
+                    isMastered
+                      ? 'bg-sage text-white'
+                      : 'bg-sand/80 hover:bg-sageLight text-taupe hover:text-sage'
+                  }"
+                >
+                  <span>${isMastered ? '✓ Got it' : '○ Mark ready'}</span>
+                </button>
+              </div>
+
+              <!-- Target Idiom & Stress Guide -->
+              <div onclick="toggleCard('${item.id}')" class="cursor-pointer group space-y-1">
+                <h3 class="font-serif text-2xl sm:text-3xl font-semibold text-espresso group-hover:text-terracotta transition-colors">
+                  ${item.phrase}
+                </h3>
+                <p class="text-xs font-mono tracking-wide text-taupe">
+                  Stress: <span class="text-espresso/80">${item.stress}</span>
+                </p>
+              </div>
+
+              <!-- Definition (Always readable) -->
+              <p class="text-sm sm:text-[15px] text-espresso/90 leading-relaxed">
+                ${item.definition}
+              </p>
+
+              <!-- Expandable Nuance & Example Drawer -->
+              ${isExpanded ? `
+                <div class="pt-4 border-t border-borderWarm space-y-4 fade-in-up">
+                  <div class="bg-cream rounded-2xl p-4 border border-borderWarm/80 space-y-1.5">
+                    <div class="text-[11px] font-bold uppercase tracking-wider text-terracotta">In Real Conversation</div>
+                    <p class="text-sm italic text-espresso leading-relaxed">“${item.example}”</p>
+                  </div>
+
+                  <div class="space-y-1">
+                    <div class="text-[11px] font-bold uppercase tracking-wider text-sage">Nuance &amp; Grammar Note</div>
+                    <p class="text-xs sm:text-sm text-taupe leading-relaxed">${item.nuance}</p>
+                  </div>
+
+                  <div class="flex flex-wrap gap-1.5 pt-1">
+                    ${item.collocations.map(c => `
+                      <span class="text-[11px] bg-sand text-espresso/80 px-2.5 py-1 rounded-full font-medium">${c}</span>
+                    `).join('')}
+                  </div>
+                </div>
+              ` : ''}
+            </div>
+
+            <!-- Card Footer Toggle -->
+            <button
+              onclick="toggleCard('${item.id}')"
+              class="w-full px-6 py-3 bg-sand/50 hover:bg-sand text-xs font-semibold uppercase tracking-wider text-taupe hover:text-espresso border-t border-borderWarm/70 flex items-center justify-between transition"
+            >
+              <span>${isExpanded ? 'Hide Nuance & Example' : 'Unpack Nuance & Example'}</span>
+              <span>${isExpanded ? '−' : '+'}</span>
+            </button>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function toggleCard(id) {
+      if (state.expandedCards.has(id)) {
+        state.expandedCards.delete(id);
+      } else {
+        state.expandedCards.add(id);
+      }
+      renderFlashcards();
+    }
+
+    function expandAllCards(expand) {
+      if (expand) {
+        VOCABULARY.forEach(v => state.expandedCards.add(v.id));
+      } else {
+        state.expandedCards.clear();
+      }
+      renderFlashcards();
+    }
+
+    function toggleMastered(id, event) {
+      if (event) event.stopPropagation();
+      if (state.masteredIds.has(id)) {
+        state.masteredIds.delete(id);
+      } else {
+        state.masteredIds.add(id);
+        showToast('Added to your mastered expressions!', '✓');
+      }
+      renderFlashcards();
+      updateProgress();
+    }
+
+    // =========================================================
+    // STAGE 2: SCENARIO CHALLENGE RENDERING
+    // =========================================================
+    function renderScenarios() {
+      const container = document.getElementById('scenarios-container');
+      container.innerHTML = SCENARIOS.map((sc) => {
+        const chosenIdx = state.quizAnswers[sc.id];
+        const hasAnswered = chosenIdx !== undefined;
+        const isCorrect = hasAnswered && sc.options[chosenIdx].correct;
+
+        // Format prompt blank nicely
+        const formattedPrompt = sc.prompt.replace(
+          '________',
+          hasAnswered
+            ? `<span class="inline-block px-3 py-0.5 mx-1 rounded-lg font-semibold ${isCorrect ? 'bg-sageLight text-sage border border-sage/30' : 'bg-terracottaLight text-terracotta border border-terracotta/30'}">${sc.options[chosenIdx].text}</span>`
+            : `<span class="inline-block w-36 border-b-2 border-dashed border-taupe/50 mx-1 translate-y-1"></span>`
+        );
+
+        return `
+          <div class="bg-white rounded-3xl p-6 sm:p-7 border border-borderWarm shadow-editorial space-y-4">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-semibold uppercase tracking-wider text-taupe">Scenario 0${sc.id} • ${sc.context}</span>
+              ${hasAnswered ? `
+                <span class="text-xs font-bold px-3 py-1 rounded-full ${isCorrect ? 'bg-sageLight text-sage' : 'bg-terracottaLight text-terracotta'}">
+                  ${isCorrect ? '✓ Spot on' : '✕ Try again'}
+                </span>
+              ` : ''}
+            </div>
+
+            <p class="font-serif text-xl sm:text-2xl text-espresso leading-relaxed">
+              ${formattedPrompt}
+            </p>
+
+            <!-- Option Pills -->
+            <div class="flex flex-wrap gap-2.5 pt-1">
+              ${sc.options.map((opt, oIdx) => {
+                let btnStyle = 'bg-sand/70 hover:bg-sand text-espresso border-borderWarm';
+                if (hasAnswered && chosenIdx === oIdx) {
+                  btnStyle = opt.correct
+                    ? 'bg-sage text-white border-sage shadow-sm'
+                    : 'bg-terracotta text-white border-terracotta shadow-sm';
+                } else if (hasAnswered && opt.correct && !isCorrect) {
+                  btnStyle = 'bg-sageLight/60 text-sage border-sage/40';
+                }
+
+                return `
+                  <button
+                    onclick="selectScenarioOption(${sc.id}, ${oIdx})"
+                    class="px-4 py-2.5 rounded-full text-sm font-medium border transition-all ${btnStyle}"
+                  >
+                    ${opt.text}
+                  </button>
+                `;
+              }).join('')}
+            </div>
+
+            <!-- Explanatory Feedback -->
+            ${hasAnswered ? `
+              <div class="mt-3 p-4 rounded-2xl text-sm leading-relaxed fade-in-up ${
+                isCorrect ? 'bg-sageLight/50 text-espresso border border-sage/20' : 'bg-terracottaLight/50 text-espresso border border-terracotta/20'
+              }">
+                <strong class="font-semibold">${isCorrect ? 'Why it works:' : 'Nuance tip:'}</strong> ${sc.explanation}
+              </div>
+            ` : ''}
+          </div>
+        `;
+      }).join('');
+    }
+
+    function selectScenarioOption(scenarioId, optionIndex) {
+      state.quizAnswers[scenarioId] = optionIndex;
+      renderScenarios();
+      updateProgress();
+    }
+
+    function resetQuiz() {
+      state.quizAnswers = {};
+      renderScenarios();
+      updateProgress();
+      showToast('Scenario answers cleared', '↻');
+    }
+
+    // =========================================================
+    // STAGE 3: FUNCTIONAL LANGUAGE RENDERING
+    // =========================================================
+    function renderFunctionalLanguage() {
+      const grid = document.getElementById('functional-grid');
+      grid.innerHTML = FUNCTIONAL_GROUPS.map(group => {
+        const isSage = group.accent === 'sage';
+        return `
+          <div class="bg-white rounded-3xl p-6 sm:p-7 border border-borderWarm shadow-editorial space-y-5 flex flex-col justify-between">
+            <div class="space-y-1.5">
+              <span class="inline-block w-8 h-1 rounded-full ${isSage ? 'bg-sage' : 'bg-terracotta'}"></span>
+              <h3 class="font-serif text-2xl font-semibold text-espresso">${group.title}</h3>
+              <p class="text-xs text-taupe">${group.subtitle}</p>
+            </div>
+
+            <div class="space-y-3">
+              ${group.phrases.map(p => {
+                const isPinned = state.pinnedPhrases.has(p.text);
+                // Escape single quotes safely for inline onclick
+                const safeText = p.text.replace(/'/g, "\\'");
+                return `
+                  <div
+                    onclick="togglePinPhrase('${safeText}')"
+                    class="group cursor-pointer p-3.5 rounded-2xl border transition-all ${
+                      isPinned
+                        ? 'bg-terracottaLight/40 border-terracotta/50'
+                        : 'bg-cream/80 hover:bg-sand/80 border-borderWarm'
+                    }"
+                  >
+                    <div class="flex items-start justify-between gap-3">
+                      <p class="text-sm font-semibold text-espresso group-hover:text-terracotta transition-colors">
+                        “${p.text}”
+                      </p>
+                      <span class="shrink-0 text-[11px] font-semibold px-2.5 py-1 rounded-full transition ${
+                        isPinned
+                          ? 'bg-terracotta text-white'
+                          : 'bg-white border border-borderWarm text-taupe group-hover:text-espresso'
+                      }">
+                        ${isPinned ? '★ Pinned' : '+ Pin'}
+                      </span>
+                    </div>
+                    <p class="text-xs text-taupe mt-1">${p.note}</p>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      renderComboExample();
+    }
+
+    function togglePinPhrase(phrase) {
+      if (state.pinnedPhrases.has(phrase)) {
+        state.pinnedPhrases.delete(phrase);
+        showToast('Removed from Speaking Board', '−');
+      } else {
+        state.pinnedPhrases.add(phrase);
+        copyTextFallback(phrase);
+        showToast('Pinned to Speaking Board & copied!', '★');
+      }
+      renderFunctionalLanguage();
+      updateProgress();
+    }
+
+    function renderComboExample() {
+      const item = COMBO_EXAMPLES[state.comboIndex];
+      document.getElementById('combo-showcase').innerHTML = `
+        <div class="text-xs font-semibold uppercase tracking-wider text-taupe mb-2">${item.situation}</div>
+        <p class="font-serif text-xl sm:text-2xl text-espresso leading-relaxed">${item.quote}</p>
+      `;
+    }
+
+    function cycleComboExample() {
+      state.comboIndex = (state.comboIndex + 1) % COMBO_EXAMPLES.length;
+      renderComboExample();
+    }
+
+    // =========================================================
+    // STAGE 4: SPEAKING STUDIO RENDERING
+    // =========================================================
+    function renderSpeakingBoard() {
+      // 1. 8 Idioms Checklist
+      const idiomsBar = document.getElementById('speaking-idioms-bar');
+      idiomsBar.innerHTML = VOCABULARY.map(v => {
+        const used = state.spokenIdioms.has(v.id);
+        return `
+          <button
+            onclick="toggleSpokenIdiom('${v.id}')"
+            class="px-3.5 py-2 rounded-full text-xs sm:text-sm font-medium border transition-all flex items-center gap-1.5 ${
+              used
+                ? 'bg-sage text-white border-sage shadow-sm'
+                : 'bg-cream hover:bg-sand text-espresso border-borderWarm'
+            }"
+          >
+            <span>${used ? '✓' : '○'}</span>
+            <span>${v.phrase}</span>
+          </button>
+        `;
+      }).join('');
+
+      // 2. Pinned Functional Phrases
+      const pinnedBar = document.getElementById('speaking-pinned-bar');
+      if (state.pinnedPhrases.size === 0) {
+        pinnedBar.innerHTML = `
+          <span class="text-xs italic text-taupe">No phrases pinned yet—visit Stage 03 to pin your favorites!</span>
+        `;
+      } else {
+        pinnedBar.innerHTML = Array.from(state.pinnedPhrases).map(phrase => {
+          const used = state.spokenPins.has(phrase);
+          const safeText = phrase.replace(/'/g, "\\'");
+          return `
+            <button
+              onclick="toggleSpokenPin('${safeText}')"
+              class="px-3.5 py-1.5 rounded-full text-xs font-medium border transition-all flex items-center gap-1.5 ${
+                used
+                  ? 'bg-terracotta text-white border-terracotta shadow-sm'
+                  : 'bg-terracottaLight/50 hover:bg-terracottaLight text-espresso border-terracotta/30'
+              }"
+            >
+              <span>${used ? '✓' : '★'}</span>
+              <span>“${phrase}”</span>
+            </button>
+          `;
+        }).join('');
+      }
+
+      renderDiscussionPrompt();
+      renderDilemma();
+    }
+
+    function toggleSpokenIdiom(id) {
+      if (state.spokenIdioms.has(id)) {
+        state.spokenIdioms.delete(id);
+      } else {
+        state.spokenIdioms.add(id);
+        showToast('Nice! Idiom checked off in conversation', '✦');
+      }
+      renderSpeakingBoard();
+      updateProgress();
+    }
+
+    function toggleSpokenPin(phrase) {
+      if (state.spokenPins.has(phrase)) {
+        state.spokenPins.delete(phrase);
+      } else {
+        state.spokenPins.add(phrase);
+        showToast('Functional phrase used!', '★');
+      }
+      renderSpeakingBoard();
+    }
+
+    function resetSpeakingTracker() {
+      state.spokenIdioms.clear();
+      state.spokenPins.clear();
+      renderSpeakingBoard();
+      updateProgress();
+      showToast('Speaking checkmarks reset', '↻');
+    }
+
+    function renderDiscussionPrompt() {
+      const p = DISCUSSION_PROMPTS[state.promptIndex];
+      document.getElementById('prompt-index').textContent = state.promptIndex + 1;
+
+      document.getElementById('discussion-card').innerHTML = `
+        <div class="space-y-4">
+          <span class="inline-block text-xs font-semibold uppercase tracking-wider px-3 py-1 rounded-full bg-sageLight text-sage">
+            ${p.tag}
+          </span>
+          <h4 class="font-serif text-2xl sm:text-3xl font-semibold text-espresso leading-snug">
+            ${p.question}
+          </h4>
+        </div>
+
+        <div class="space-y-3 pt-2">
+          <button
+            onclick="toggleSpark()"
+            class="text-xs font-semibold text-terracotta hover:text-espresso transition flex items-center gap-1.5"
+          >
+            <span>${state.showSpark ? '▾ Hide Conversation Spark' : '▸ Need a Spark? (Follow-up & Collocations)'}</span>
+          </button>
+
+          ${state.showSpark ? `
+            <div class="bg-cream rounded-2xl p-4 border border-borderWarm space-y-3 fade-in-up">
+              <p class="text-sm text-taupe leading-relaxed">${p.spark}</p>
+              <div class="flex flex-wrap items-center gap-1.5">
+                <span class="text-[11px] font-semibold uppercase tracking-wider text-espresso mr-1">Try weaving in:</span>
+                ${p.suggested.map(s => `<span class="text-xs bg-white border border-borderWarm px-2.5 py-0.5 rounded-full text-espresso font-medium">${s}</span>`).join('')}
+              </div>
+            </div>
+          ` : ''}
+        </div>
+      `;
+    }
+
+    function toggleSpark() {
+      state.showSpark = !state.showSpark;
+      renderDiscussionPrompt();
+    }
+
+    function nextPrompt() {
+      state.promptIndex = (state.promptIndex + 1) % DISCUSSION_PROMPTS.length;
+      state.showSpark = false;
+      renderDiscussionPrompt();
+    }
+
+    function prevPrompt() {
+      state.promptIndex = (state.promptIndex - 1 + DISCUSSION_PROMPTS.length) % DISCUSSION_PROMPTS.length;
+      state.showSpark = false;
+      renderDiscussionPrompt();
+    }
+
+    function randomPrompt() {
+      let next = state.promptIndex;
+      while (next === state.promptIndex && DISCUSSION_PROMPTS.length > 1) {
+        next = Math.floor(Math.random() * DISCUSSION_PROMPTS.length);
+      }
+      state.promptIndex = next;
+      state.showSpark = false;
+      renderDiscussionPrompt();
+    }
+
+    function renderDilemma() {
+      const d = DILEMMAS[state.dilemmaIndex];
+      document.getElementById('dilemma-card').innerHTML = `
+        <div class="text-[11px] font-semibold uppercase tracking-wider text-taupe">${d.badge}</div>
+        <h4 class="font-serif text-xl font-semibold text-espresso">${d.title}</h4>
+        <p class="text-sm text-espresso/85 leading-relaxed">${d.story}</p>
+        <div class="pt-2 border-t border-borderWarm text-xs text-sage font-medium">
+          🎯 ${d.mission}
+        </div>
+      `;
+    }
+
+    function nextDilemma() {
+      state.dilemmaIndex = (state.dilemmaIndex + 1) % DILEMMAS.length;
+      renderDilemma();
+    }
+
+    // =========================================================
+    // FLUENCY TIMER LOGIC
+    // =========================================================
+    function formatTime(sec) {
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    }
+
+    function updateTimerUI() {
+      const display = document.getElementById('timer-display');
+      const btn = document.getElementById('timer-toggle-btn');
+      display.textContent = formatTime(state.timerSeconds);
+
+      if (state.timerSeconds <= 10 && state.timerSeconds > 0) {
+        display.classList.add('text-terracotta');
+      } else {
+        display.classList.remove('text-terracotta');
+      }
+
+      btn.textContent = state.timerRunning ? 'Pause' : 'Start Timer';
+    }
+
+    function setTimer(seconds) {
+      clearInterval(state.timerInterval);
+      state.timerRunning = false;
+      state.timerDefault = seconds;
+      state.timerSeconds = seconds;
+      updateTimerUI();
+    }
+
+    function toggleTimer() {
+      if (state.timerRunning) {
+        clearInterval(state.timerInterval);
+        state.timerRunning = false;
+        updateTimerUI();
+      } else {
+        if (state.timerSeconds <= 0) state.timerSeconds = state.timerDefault;
+        state.timerRunning = true;
+        updateTimerUI();
+        state.timerInterval = setInterval(() => {
+          state.timerSeconds--;
+          updateTimerUI();
+          if (state.timerSeconds <= 0) {
+            clearInterval(state.timerInterval);
+            state.timerRunning = false;
+            updateTimerUI();
+            showToast('Time’s up! Great speaking round!', '✦');
+          }
+        }, 1000);
+      }
+    }
+
+    function resetTimer() {
+      clearInterval(state.timerInterval);
+      state.timerRunning = false;
+      state.timerSeconds = state.timerDefault;
+      updateTimerUI();
+    }
+
+    // =========================================================
+    // INITIALIZATION
+    // =========================================================
+    window.addEventListener('DOMContentLoaded', () => {
+      // Expand first 2 cards initially so the layout feels inviting
+      state.expandedCards.add('give-off');
+      state.expandedCards.add('walk-the-walk');
+
+      renderFlashcards();
+      renderScenarios();
+      renderFunctionalLanguage();
+      renderSpeakingBoard();
+      updateProgress();
+      updateTimerUI();
+    });
+  </script>
+</body>
+</html>
